@@ -1,10 +1,505 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<!--
+               _                               _                           
+              | |                             | |                          
+ __      _____| | ___ ___  _ __ ___   ___     | |_ ___                     
+ \ \ /\ / / _ \ |/ __/ _ \| '_ ` _ \ / _ \    | __/ _ \                    
+  \ V  V /  __/ | (_| (_) | | | | | |  __/    | || (_) |                   
+   \_/\_/ \___|_|\___\___/|_| |_| |_|\___|     \__\___/                  _ 
+                      | |                                               | |
+  _ __ ___  _   _     | |__   ___  _ __ ___   ___ _ __   __ _  __ _  ___| |
+ | '_ ` _ \| | | |    | '_ \ / _ \| '_ ` _ \ / _ \ '_ \ / _` |/ _` |/ _ \ |
+ | | | | | | |_| |    | | | | (_) | | | | | |  __/ |_) | (_| | (_| |  __/_|
+ |_| |_| |_|\__, |    |_| |_|\___/|_| |_| |_|\___| .__/ \__,_|\__, |\___(_)
+             __/ |                               | |           __/ |       
+            |___/                                |_|          |___/        
+
+-->
+
+<html lang="de" class="room-page">
 <head>
-  <meta charset="UTF-8">
-  <title>Hello World</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jan's super cool Website</title>
+  <meta name="description" content="Mein kleines Zimmer im Internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ichbinjan.com">
+  <meta property="og:title" content="Jan's super cool Website">
+  <meta property="og:description" content="Mein kleines Zimmer im Internet.">
+  <meta property="og:url" content="https://ichbinjan.com/">
+  <meta property="og:image" content="https://ichbinjan.com/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jans Zimmer: Regal, Kirby, Yoshi, Deadpool-Poster und eine Katze im Sessel">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="positionen.css">
 </head>
 <body>
-  <h1>Hello, World!</h1>
+
+  <div id="dark-overlay"></div>
+  <div id="tip" aria-hidden="true">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path/></svg>
+    <span></span>
+  </div>
+  <div id="swipe-hint">&larr; wisch durchs Zimmer &rarr;</div>
+
+  <div id="stage">
+    <div class="regal-container">
+      <img src="images/regal.webp" alt="Regal" class="regal">
+
+      <img src="images/majorasmask.webp" alt="Moon" id="majora-moon" class="item moon-hidden">
+
+      <a href="https://letterboxd.com/janerbes/" target="_blank" rel="noopener noreferrer" class="hoverable klick" data-tip="Meine Filme auf Letterboxd">
+        <img src="images/deadpoolposter.webp" alt="Deadpool Poster" class="item poster">
+      </a>
+
+      <div class="hoverable">
+        <img src="images/games.webp" alt="Minecraft" class="item games">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/sessel.webp" alt="Sessel" class="item sessel">
+      </div>
+
+      <a href="me.html" class="hoverable klick" data-tip="Meine Posts">
+        <img src="images/me.webp" alt="Me" class="item me">
+      </a>
+
+      <a href="MUSIC.html" class="hoverable klick" data-tip="Mein Musikarchiv">
+        <img src="images/music.webp" alt="Music" class="item music">
+      </a>
+
+      <a href="https://www.instagram.com/inthejangle/" target="_blank" rel="noopener noreferrer" class="hoverable klick" data-tip="Instagram">
+        <img src="images/camera.webp" alt="camera" class="item camera">
+      </a>
+
+      <div class="hoverable">
+        <img src="images/bookbg.webp" alt="Bücherreihe" class="item book-row">
+      </div>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Gästebuch" onclick="openModal()">
+        <img src="images/book.webp" alt="Gästebuch" class="item guestbook">
+      </div>
+
+      <a href="goose.html" class="hoverable klick" data-tip="Goose">
+        <img src="images/goose.webp" alt="Goose, mein Kater" class="item goose">
+      </a>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Licht an / aus" onclick="toggleDarkMode()">
+        <img src="images/lavalamp.webp" alt="lamp" class="item lamp">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/rubikscube.webp" alt="cube" class="item cube">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/pteranodon.webp" alt="pteranodon" class="item pteranodon">
+      </div>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Video abspielen" onclick="openVideoModal()">
+        <img src="images/gamecube.webp" alt="gamecube" class="item gamecube">
+      </div>
+
+      <a href="drawbox.html" class="hoverable klick" data-tip="Zeichne etwas für mich">
+        <img src="images/wanderer.webp" alt="wanderer" class="item wanderer">
+      </a>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Klick mich" onclick="playSound('pikmin')">
+        <img src="images/smiski.webp" alt="smiski" class="item smiski glow-in-dark">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/frosch.webp" alt="frosch" class="item frosch glow-in-dark">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/table.webp" alt="table" class="item table">
+      </div>
+
+      <img src="images/spezi.webp" alt="spezi" class="item spezi">
+      <img src="images/jazzclubmm.webp" alt="jazzclubmm" class="item jazzclubmm">
+
+      <div class="hoverable">
+        <img src="images/teppisch.webp" alt="teppisch" class="item teppisch">
+      </div>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Klick mich" onclick="playSound('kirby')">
+        <img src="images/kirby.webp" alt="kirby" class="item kirby">
+      </div>
+
+      <div class="hoverable" id="songSpot">
+        <img src="images/kopfhoerer.webp" alt="Kopfhörer" class="item kopfhoerer">
+      </div>
+
+      <div class="hoverable klick" role="button" tabindex="0" data-tip="Klick mich" onclick="playSound('yoshi')">
+        <img src="images/yoshi.webp" alt="yoshi" class="item yoshi">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/gengar.webp" alt="gengar" class="item gengar">
+      </div>
+
+      <div class="hoverable">
+        <img src="images/outfit.webp" alt="Outfit" class="item outfit">
+      </div>
+    </div>
+  </div>
+
+  <div id="guestbookModal" class="modal">
+    <div class="modal-content">
+      <button class="close" aria-label="Schließen" onclick="closeModal()">&times;</button>
+      <div class="book-pages">
+        <iframe id="guestbookFrame" title="Gästebuch" data-src="https://myzukato.atabook.org" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="songModal" class="modal">
+    <div class="song-card">
+      <button class="close" aria-label="Schließen" onclick="closeSongModal()">&times;</button>
+      <p class="song-label" id="songLabel">Song des Monats</p>
+      <h2 class="song-title" id="songTitle"></h2>
+      <p class="song-artist" id="songArtist"></p>
+      <div class="song-player" id="songPlayer"></div>
+      <p class="song-note" id="songNote"></p>
+    </div>
+  </div>
+
+  <div id="videoModal" class="modal">
+    <div class="modal-content video-content">
+      <button class="close" aria-label="Schließen" onclick="closeVideoModal()">&times;</button>
+      <video id="gamecubeVideo" width="800" controls preload="none">
+        <source src="gamecube.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const layoutMode = new URLSearchParams(location.search).has('layout') &&
+      (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname));
+
+    const stageWidth = 1920;
+    const stageHeight = 960;
+
+    // Breite Bildschirme: ganzes Zimmer passt rein.
+    // Schmale Bildschirme (Handy hochkant): Zimmer füllt die Höhe,
+    // man wischt seitlich durch ("Panorama").
+    let panorama = false;
+
+    function fitStage() {
+      const w = document.documentElement.clientWidth;
+      const h = document.documentElement.clientHeight;
+      let s = Math.min(w / stageWidth, h / stageHeight);
+      panorama = s < 0.45;
+      if (panorama) {
+        s = Math.min(h / stageHeight, 0.75);
+      }
+      s = Math.min(s, 1.3);
+      document.documentElement.style.setProperty('--s', s);
+      document.body.classList.toggle('panorama', panorama);
+      centerRoom();
+    }
+
+    function centerRoom() {
+      const b = document.body;
+      b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2;
+    }
+
+    fitStage();
+    window.addEventListener('resize', fitStage);
+
+    // Wisch-Hinweis ausblenden, sobald gescrollt wurde
+    // (erst nach kurzer Pause, damit das automatische Zentrieren nicht zählt)
+    setTimeout(function () {
+      document.body.addEventListener('scroll', function () {
+        document.body.classList.add('swiped');
+      }, { once: true, passive: true });
+    }, 600);
+
+    // Tastatur: Enter / Leertaste löst klickbare Sachen aus
+    document.addEventListener('keydown', function (event) {
+      const el = event.target.closest('[role="button"]');
+      if (!el) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        el.click();
+      }
+    });
+
+    // SOUNDS
+    // Gesamtlautstärke: 1 = normal, 0.5 = halb so laut
+    const MASTER_VOLUME = 1;
+
+    // Pro Sound gemessen und angeglichen, damit alle ungefähr gleich laut sind
+    const SOUNDS = {
+      kirby:  { file: 'sounds/kirby.mp3',  volume: 0.16 },
+      pikmin: { file: 'sounds/pikmin.mp3', volume: 0.40 },
+      yoshi:  { file: 'sounds/yoshi.mp3',  volume: 0.70 },
+      moon:   { file: 'sounds/moon.mp3',   volume: 0.18 }
+    };
+
+    const playing = {};
+
+    function playSound(name) {
+      const sound = SOUNDS[name];
+      if (!sound) return;
+      // Läuft der Sound schon, von vorne starten statt übereinander zu stapeln
+      let audio = playing[name];
+      if (!audio) {
+        audio = new Audio(sound.file);
+        playing[name] = audio;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      audio.volume = Math.min(1, sound.volume * MASTER_VOLUME);
+      const p = audio.play();
+      if (p && p.catch) {
+        p.catch(function () {});
+      }
+    }
+
+    function openModal() {
+      const frame = document.getElementById('guestbookFrame');
+      if (!frame.getAttribute('src')) {
+        frame.setAttribute('src', frame.dataset.src);
+      }
+      document.getElementById('guestbookModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('guestbookModal').style.display = 'none';
+    }
+
+    function openVideoModal() {
+      const video = document.getElementById('gamecubeVideo');
+      document.getElementById('videoModal').style.display = 'flex';
+      const p = video.play();
+      if (p && p.catch) {
+        p.catch(function () {});
+      }
+    }
+
+    function closeVideoModal() {
+      const video = document.getElementById('gamecubeVideo');
+      document.getElementById('videoModal').style.display = 'none';
+      video.pause();
+      video.currentTime = 0;
+    }
+
+    // SONG DES MONATS (Kopfhörer)
+    // link: Spotify- oder YouTube-Link zum Song. Leer = Kopfhörer sind nur Deko.
+    const SONG = {
+      month:  '',
+      artist: '',
+      title:  '',
+      link:   '',
+      note:   ''
+    };
+
+    function songEmbedUrl(link) {
+      let m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/);
+      if (m) return 'https://open.spotify.com/embed/' + m[1] + '/' + m[2];
+      m = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
+      if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+      return null;
+    }
+
+    function openSongModal() {
+      const url = songEmbedUrl(SONG.link);
+      const player = document.getElementById('songPlayer');
+      player.innerHTML = '';
+      if (url) {
+        const frame = document.createElement('iframe');
+        frame.src = url;
+        frame.title = 'Song des Monats';
+        frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+        frame.loading = 'lazy';
+        frame.className = url.indexOf('spotify') > -1 ? 'spotify' : 'youtube';
+        player.appendChild(frame);
+      }
+      document.getElementById('songModal').style.display = 'flex';
+    }
+
+    function closeSongModal() {
+      document.getElementById('songModal').style.display = 'none';
+      document.getElementById('songPlayer').innerHTML = '';  // stoppt die Musik
+    }
+
+    if (SONG.link && songEmbedUrl(SONG.link)) {
+      const spot = document.getElementById('songSpot');
+      spot.classList.add('klick');
+      spot.setAttribute('role', 'button');
+      spot.setAttribute('tabindex', '0');
+      spot.dataset.tip = 'Song des Monats';
+      spot.addEventListener('click', openSongModal);
+      document.getElementById('songLabel').textContent =
+        'Song des Monats' + (SONG.month ? ' · ' + SONG.month : '');
+      document.getElementById('songTitle').textContent = SONG.title;
+      document.getElementById('songArtist').textContent = SONG.artist;
+      document.getElementById('songNote').textContent = SONG.note;
+    }
+
+    window.addEventListener('click', function (event) {
+      if (event.target === document.getElementById('guestbookModal')) {
+        closeModal();
+      }
+      if (event.target === document.getElementById('videoModal')) {
+        closeVideoModal();
+      }
+      if (event.target === document.getElementById('songModal')) {
+        closeSongModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeModal();
+        closeVideoModal();
+        closeSongModal();
+      }
+    });
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      try {
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+      } catch (e) {}
+    }
+
+    try {
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+      }
+    } catch (e) {}
+
+    // Kleine Zeichnungen auf den Papierstreifen
+    const sketches = {
+      me: 'M4 5L23 3L25 24L5 25Z M8 10L8 13 M17 9L17 12 M8 17Q14 23 20 15',
+      goose: 'M4 14L4 4L11 10Q14 9 17 10L24 3L23 14Q27 24 14 24Q1 24 4 14Z M9 15v1 M18 15v1 M13 18h2l-1 1z M1 17l5 1 M22 18l5-1 M1 22l5-2 M22 20l5 2',
+      wanderer: 'M4 22L6 15L19 3L25 9L12 21L4 22L6 19 M6 15l6 6 M16 6l6 6 M2 26Q8 23 16 25T26 23',
+      poster: 'M4 12L2 7L23 2L25 7L4 12L25 12L24 24L5 25Z M7 6l4 4 M15 4l4 4 M12 15l6 3-6 4Z',
+      music: 'M11 20L10 6L23 3L24 17Q23 23 17 21Q14 17 24 16 M10 10L23 7 M11 19Q2 18 3 23Q8 27 11 20',
+      camera: 'M3 9L9 8L10 4H17L19 8H25L26 22L3 23Z M19 15a5 5 0 1 1-10 0a5 5 0 1 1 10 0 M22 11h1',
+      guestbook: 'M14 8Q9 4 2 6L3 22Q9 20 14 24Q20 20 26 21L25 5Q18 4 14 8V23 M6 11l5 1 M17 11l5-1 M6 15l4 1',
+      lamp: 'M11 19C10 14 5 13 7 7C10 0 22 3 21 10Q21 13 17 18Z M11 22l6-1 M13 25h3 M2 10h2 M24 9l3-1',
+      gamecube: 'M5 4L24 13L5 24Z',
+      sound: 'M3 11L8 11L15 5L14 23L8 17H3Z M18 10Q22 14 18 18 M22 6Q30 14 22 22'
+    };
+    const tip = document.getElementById('tip');
+    let activeTip, tipTimer;
+
+    function hideTip() {
+      clearTimeout(tipTimer);
+      activeTip = null;
+      tip.hidden = true;
+    }
+
+    function showTip(el) {
+      if (layoutMode || !el || el === activeTip) return;
+      hideTip();
+      activeTip = el;
+      const item = el.querySelector('.item');
+      const key = Array.from(item.classList).find(name => sketches[name]);
+      tip.querySelector('path').setAttribute('d', sketches[key] || sketches.sound);
+      tip.querySelector('span').textContent = el.dataset.tip;
+      tip.hidden = false;
+      const r = item.getBoundingClientRect();
+      const left = r.left + (r.width - tip.offsetWidth) / 2;
+      const above = r.top - tip.offsetHeight - 22;
+      tip.style.left = Math.max(12, Math.min(left, innerWidth - tip.offsetWidth - 12)) + 'px';
+      tip.style.top = (above < 18 ? r.bottom + 16 : above) + 'px';
+    }
+
+    hideTip();
+    document.addEventListener('pointerover', event => {
+      if (event.pointerType === 'touch') return;
+      const el = event.target.closest('[data-tip]');
+      if (el) showTip(el);
+      else hideTip();
+    });
+    document.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch') return;
+      hideTip();
+      showTip(event.target.closest('[data-tip]'));
+      tipTimer = setTimeout(hideTip, 1500);
+    });
+    document.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) showTip(event.target.closest('[data-tip]'));
+    });
+    document.addEventListener('focusout', hideTip);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hideTip();
+    });
+    document.documentElement.addEventListener('pointerleave', hideTip);
+    window.addEventListener('blur', hideTip);
+    window.addEventListener('resize', hideTip);
+    window.addEventListener('scroll', hideTip, true);
+
+    function startMoonCycle() {
+      const appearTime = Math.floor(Math.random() * (180000 - 60000 + 1) + 60000);
+      setTimeout(function () {
+        const moon = document.getElementById('majora-moon');
+        if (moon) {
+          moon.style.opacity = '1';
+          playSound('moon');
+          setTimeout(function () {
+            moon.style.opacity = '0';
+            if (!layoutMode) startMoonCycle();
+          }, 10000);
+        }
+      }, appearTime);
+    }
+
+    startMoonCycle();
+
+    const konamiCode = [
+      'ArrowUp', 'ArrowUp',
+      'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight',
+      'ArrowLeft', 'ArrowRight',
+      'b', 'a'
+    ];
+    let konamiPosition = 0;
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === konamiCode[konamiPosition]) {
+        konamiPosition++;
+        if (konamiPosition === konamiCode.length) {
+          triggerKonamiEgg();
+          konamiPosition = 0;
+        }
+      } else {
+        konamiPosition = (event.key === konamiCode[0]) ? 1 : 0;
+      }
+    });
+
+    function triggerKonamiEgg() {
+      function fire() {
+        confetti({
+          particleCount: 200,
+          spread: 160,
+          origin: { y: 0.6 },
+          colors: ['#00ff00', '#ffffff', '#ff00de']
+        });
+      }
+      if (window.confetti) {
+        fire();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'confetti.js';
+      script.onload = fire;
+      document.head.appendChild(script);
+    }
+  </script>
+  <script>
+    const extra = document.createElement('script');
+    extra.src = layoutMode ? 'layout.js' : 'xmas.js';
+    document.body.appendChild(extra);
+  </script>
 </body>
 </html>
