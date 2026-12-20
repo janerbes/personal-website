@@ -175,11 +175,9 @@ body.swiped #swipe-hint { opacity: 0; }
 
 .teppisch,
 .frosch,
-.jazzclubmm,
 .cube,
-.hoverable:not(.klick) .kopfhoerer,
+.kopfhoerer,
 .book-row,
-.spezi,
 .gengar,
 .moon-hidden {
   pointer-events: none;
@@ -545,40 +543,36 @@ body.dark-mode .xmas-garland { z-index: 950; }
   z-index: 600;
 }
 
-/* SONG DES MONATS */
-.klick .kopfhoerer { pointer-events: auto; }
-
-.song-card {
-  position: relative;
-  background: #fff;
-  border: 2px solid #000;
-  box-shadow: 6px 6px 0 #000;
-  width: min(440px, 92vw);
-  padding: 22px 22px 18px;
-  font-family: 'Courier New', Courier, monospace;
-  animation: slideUpSong 0.25s ease;
+.spezi, .jazzclubmm { cursor: pointer; }
+.jazzclubmm { cursor: help; }
+:is(.spezi, .jazzclubmm):is(:hover, :focus-visible) {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 3px #fff);
 }
-@keyframes slideUpSong {
-  from { transform: translateY(16px); opacity: 0; }
-  to   { transform: none; opacity: 1; }
+#tip small:empty, #tip:is(.duft,.zettel) svg { display: none; }
+#tip:is(.duft,.zettel):not([hidden]) { display: grid; gap: 3px; text-align: center; }
+#tip.duft:not([hidden]) { font: 12px Georgia, serif; letter-spacing: 1px; transform: rotate(2deg); }
+#tip.duft::before { background: #fffaf1; border: 3px double #855934; clip-path: none; }
+#tip.duft small { font: italic 19px Georgia, serif; letter-spacing: 0; overflow-wrap: anywhere; }
+#tip.zettel small { font: bold 13px monospace; color: #983324; }
+#tip.zettel::before, #liste {
+  background: linear-gradient(90deg, transparent 10%, #ea6c6666 10% 10.4%, transparent 10.4%),
+    repeating-linear-gradient(#fff9dc 0 27px, #b9c9c4 27px 28px);
 }
-.song-card .close { top: 8px; right: 14px; }
-.song-label {
-  margin: 0 0 10px;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #666;
+#liste {
+  padding: 28px 32px 42px 52px;
+  width: min(290px, 100vw - 130px);
+  border: none; color: #19264c;
+  box-shadow: 4px 8px 18px #0005;
+  font: bold 17px/28px "Segoe Print", cursive;
+  transform: rotate(-2deg);
+  max-height: 72dvh;
+  overflow-wrap: anywhere;
 }
-.song-title { margin: 0; font-size: 1.3rem; }
-.song-artist { margin: 2px 0 14px; }
-.song-player iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
-.song-player iframe.spotify { height: 152px; }
-.song-player iframe.youtube { aspect-ratio: 16 / 9; height: auto; }
-.song-note {
-  margin: 12px 0 0;
-  font-style: italic;
-  border-top: 1px dotted #000;
-  padding-top: 10px;
-}
-.song-note:empty { display: none; }
+#liste::backdrop { background: #0e100f99; }
+#liste button { position: absolute; top: 4px; right: 8px; border: none; background: none; font-size: 30px; cursor: pointer; }
+#liste h2 { margin: 0; font-size: clamp(18px,5vw,25px); }
+#liste p { margin: 0; font: bold 14px/28px monospace; color: #a33222; }
+#liste ol { margin: 28px 0 0; padding: 0; list-style-position: inside; }
+#liste li::marker { color: #a33222; }
+.latest-card:target { outline: 3px solid #d5982e; scroll-margin-top: 24px; }

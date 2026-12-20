@@ -42,7 +42,7 @@
   <div id="dark-overlay"></div>
   <div id="tip" aria-hidden="true">
     <svg viewBox="0 0 28 28" aria-hidden="true"><path/></svg>
-    <span></span>
+    <span></span><small></small>
   </div>
   <div id="swipe-hint">&larr; wisch durchs Zimmer &rarr;</div>
 
@@ -64,7 +64,7 @@
         <img src="images/sessel.webp" alt="Sessel" class="item sessel">
       </div>
 
-      <a href="me.html" class="hoverable klick" data-tip="Meine Posts">
+      <a href="me.html" class="hoverable klick" data-tip="mein scrapbook">
         <img src="images/me.webp" alt="Me" class="item me">
       </a>
 
@@ -120,8 +120,8 @@
         <img src="images/table.webp" alt="table" class="item table">
       </div>
 
-      <img src="images/spezi.webp" alt="spezi" class="item spezi">
-      <img src="images/jazzclubmm.webp" alt="jazzclubmm" class="item jazzclubmm">
+      <img src="images/spezi.webp" alt="Spezi" class="item spezi" role="button" tabindex="0" aria-label="Getränke-Ranking" data-tip="Einkaufszettel">
+      <img src="images/jazzclubmm.webp" alt="Perfume of the Month" class="item jazzclubmm" tabindex="0" data-tip="Perfume of the Month">
 
       <div class="hoverable">
         <img src="images/teppisch.webp" alt="teppisch" class="item teppisch">
@@ -131,7 +131,7 @@
         <img src="images/kirby.webp" alt="kirby" class="item kirby">
       </div>
 
-      <div class="hoverable" id="songSpot">
+      <div class="hoverable">
         <img src="images/kopfhoerer.webp" alt="Kopfhörer" class="item kopfhoerer">
       </div>
 
@@ -158,17 +158,6 @@
     </div>
   </div>
 
-  <div id="songModal" class="modal">
-    <div class="song-card">
-      <button class="close" aria-label="Schließen" onclick="closeSongModal()">&times;</button>
-      <p class="song-label" id="songLabel">Song des Monats</p>
-      <h2 class="song-title" id="songTitle"></h2>
-      <p class="song-artist" id="songArtist"></p>
-      <div class="song-player" id="songPlayer"></div>
-      <p class="song-note" id="songNote"></p>
-    </div>
-  </div>
-
   <div id="videoModal" class="modal">
     <div class="modal-content video-content">
       <button class="close" aria-label="Schließen" onclick="closeVideoModal()">&times;</button>
@@ -178,9 +167,36 @@
     </div>
   </div>
 
+  <dialog id="liste" aria-labelledby="titel">
+    <form method="dialog"><button aria-label="Schließen">×</button></form>
+    <h2 id="titel">Einkaufszettel</h2>
+    <p>Getränke-Ranking</p>
+    <ol></ol>
+  </dialog>
+  <script src="auswahl.js"></script>
   <script>
     const layoutMode = new URLSearchParams(location.search).has('layout') &&
       (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname));
+
+    const liste = document.querySelector('#liste');
+    const flasche = document.querySelector('.spezi');
+    document.querySelector('.jazzclubmm').alt = 'Perfume of the Month · ' + (auswahl.duft || 'noch offen');
+    for (const name of auswahl.getraenke) {
+      const row = document.createElement('li');
+      row.textContent = name;
+      liste.querySelector('ol').append(row);
+    }
+    if (!auswahl.getraenke.length) liste.querySelector('ol').textContent = 'Noch keine Einträge.';
+    flasche.addEventListener('click', () => {
+      if (layoutMode) return;
+      hideTip();
+      liste.showModal();
+    });
+    liste.addEventListener('click', e => {
+      const box = liste.getBoundingClientRect();
+      if (e.target === liste && (e.clientX < box.left || e.clientX > box.right ||
+          e.clientY < box.top || e.clientY > box.bottom)) liste.close();
+    });
 
     const stageWidth = 1920;
     const stageHeight = 960;
@@ -290,59 +306,6 @@
       video.currentTime = 0;
     }
 
-    // SONG DES MONATS (Kopfhörer)
-    // link: Spotify- oder YouTube-Link zum Song. Leer = Kopfhörer sind nur Deko.
-    const SONG = {
-      month:  '',
-      artist: '',
-      title:  '',
-      link:   '',
-      note:   ''
-    };
-
-    function songEmbedUrl(link) {
-      let m = link.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/);
-      if (m) return 'https://open.spotify.com/embed/' + m[1] + '/' + m[2];
-      m = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
-      if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
-      return null;
-    }
-
-    function openSongModal() {
-      const url = songEmbedUrl(SONG.link);
-      const player = document.getElementById('songPlayer');
-      player.innerHTML = '';
-      if (url) {
-        const frame = document.createElement('iframe');
-        frame.src = url;
-        frame.title = 'Song des Monats';
-        frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-        frame.loading = 'lazy';
-        frame.className = url.indexOf('spotify') > -1 ? 'spotify' : 'youtube';
-        player.appendChild(frame);
-      }
-      document.getElementById('songModal').style.display = 'flex';
-    }
-
-    function closeSongModal() {
-      document.getElementById('songModal').style.display = 'none';
-      document.getElementById('songPlayer').innerHTML = '';  // stoppt die Musik
-    }
-
-    if (SONG.link && songEmbedUrl(SONG.link)) {
-      const spot = document.getElementById('songSpot');
-      spot.classList.add('klick');
-      spot.setAttribute('role', 'button');
-      spot.setAttribute('tabindex', '0');
-      spot.dataset.tip = 'Song des Monats';
-      spot.addEventListener('click', openSongModal);
-      document.getElementById('songLabel').textContent =
-        'Song des Monats' + (SONG.month ? ' · ' + SONG.month : '');
-      document.getElementById('songTitle').textContent = SONG.title;
-      document.getElementById('songArtist').textContent = SONG.artist;
-      document.getElementById('songNote').textContent = SONG.note;
-    }
-
     window.addEventListener('click', function (event) {
       if (event.target === document.getElementById('guestbookModal')) {
         closeModal();
@@ -350,16 +313,12 @@
       if (event.target === document.getElementById('videoModal')) {
         closeVideoModal();
       }
-      if (event.target === document.getElementById('songModal')) {
-        closeSongModal();
-      }
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         closeModal();
         closeVideoModal();
-        closeSongModal();
       }
     });
 
@@ -399,13 +358,16 @@
     }
 
     function showTip(el) {
-      if (layoutMode || !el || el === activeTip) return;
+      if (layoutMode || liste.open || !el || el === activeTip) return;
       hideTip();
       activeTip = el;
-      const item = el.querySelector('.item');
+      const item = el.matches('img') ? el : el.querySelector('.item');
       const key = Array.from(item.classList).find(name => sketches[name]);
       tip.querySelector('path').setAttribute('d', sketches[key] || sketches.sound);
       tip.querySelector('span').textContent = el.dataset.tip;
+      tip.className = item.matches('.spezi') ? 'zettel' : item.matches('.jazzclubmm') ? 'duft' : '';
+      tip.querySelector('small').textContent = tip.className === 'duft'
+        ? auswahl.duft || 'noch offen' : tip.className === 'zettel' ? 'Getränke-Ranking ↗' : '';
       tip.hidden = false;
       const r = item.getBoundingClientRect();
       const left = r.left + (r.width - tip.offsetWidth) / 2;

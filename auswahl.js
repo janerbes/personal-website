@@ -1,0 +1,4 @@
+const auswahl = {
+  duft: "",
+  getraenke: []
+};

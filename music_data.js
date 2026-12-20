@@ -2,6 +2,7 @@
 
 const collection = [
     {
+        id: "never-too-much-lp",
         artist: "Luther Vandross",
         album:  "Never Too Much",
         type:   "LP",
@@ -11,6 +12,13 @@ const collection = [
         review: "Der Song Never Too Much ist einfach Legendär. Und als ich gesehen habe das die Vinyl nur 6 € kostet musste ich sie mitnehmen."
     }
 ];
+
+// Eigene id bei mehrfach vorhandenen Ausgaben vergeben und später beibehalten.
+function albumKey(item) {
+    return item.id || [item.artist,item.album,item.format,item.type].join('-')
+        .normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
+}
+function albumLink(item) { return 'MUSIC.html#album-' + encodeURIComponent(albumKey(item)); }
 
 // Anzeige
 
@@ -47,6 +55,7 @@ function loadLatest() {
 
         const card = document.createElement('div');
         card.className = 'latest-card';
+        card.id = 'album-' + albumKey(item);
         card.innerHTML = `
             <div class="latest-img">
                 <img src="${escHtml(item.img || FALLBACK_IMG)}" alt="Cover: ${escHtml(item.album)}" loading="lazy">
@@ -97,5 +106,19 @@ function switchTab(tabName) {
     document.getElementById('btn-' + tabName).classList.add('active');
 }
 
-loadLatest();
-loadTable('all');
+if (document.getElementById('latest-container')) {
+    loadLatest();
+    loadTable('all');
+    function showAlbum(){
+        if (!location.hash.startsWith('#album-')) return;
+        let id;
+        try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        const target=document.getElementById(id);
+        if (!target) return;
+        switchTab('latest');
+        requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+    showAlbum();
+    window.addEventListener('hashchange',showAlbum);
+    window.addEventListener('load',showAlbum,{once:true});
+}
